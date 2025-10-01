@@ -1,5 +1,5 @@
 -- CRIANDO A TABELA DE GAMES
-CREATE TABLE games(
+CREATE TABLE IF NOT EXISTS games (
    id_game UUID PRIMARY KEY NOT NULL,
    title VARCHAR NOT NULL,
    genre VARCHAR(100) NOT NULL,
@@ -18,7 +18,7 @@ INSERT INTO games VALUES(
     'Jogo de aventura',
     'Nintendo',
     NULL,
-    NULL,
+    NULL
 )
 
 INSERT INTO games VALUES(

@@ -8,7 +8,7 @@ CREATE TYPE status_game AS ENUM(
 )
 
 -- CRIANDO A TABELA USERS_GAMES COM RELAÇÃO N:N entre jogos e usuários
-CREATE TABLE users_games (
+CREATE TABLE IF NOT EXISTS users_games  (
     id_game UUID NOT NULL,
 	id_user UUID NOT NULL,
 	status status_game NOT NULL,
@@ -18,11 +18,11 @@ CREATE TABLE users_games (
 	CONSTRAINT fk_game FOREIGN KEY(id_game) REFERENCES games (id_game)
 )
 
--- INSERINDO USUÁRIOS NA TABELA USERS_GAMES
+-- INSERINDO USUÁRIOS E JOGOS NA TABELA USERS_GAMES
 INSERT INTO users_games VALUES(
     '66d95cad-ea75-4bf1-bc69-39d992a9ad7f',
     '7895fd09-df5e-406f-94eb-e53e360031ca',
-    'playing',
+    'playing'
 )
 
 INSERT INTO users_games VALUES(
@@ -46,7 +46,7 @@ INSERT INTO users_games VALUES(
 INSERT INTO users_games VALUES(
     '99e6e1f5-509d-4f06-a0d2-daf3279a79f5',
     'e1619a27-2e48-4b07-b3a9-1d11040c47fa',
-    'completed',
+    'completed'
 )
 
 INSERT INTO users_games VALUES(
